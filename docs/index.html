@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>BehaviorOS Engine — Full-Stack Behavioral Intelligence SaaS | TanveerD1</title>
+  <style>
+    :root { --bg:#0b1120; --surface:#111827; --surface2:#1e293b; --border:#273449; --text:#f1f5f9; --muted:#94a3b8; --accent:#38bdf8; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,sans-serif; background:radial-gradient(circle at top right, rgba(56,189,248,0.10), transparent 45%), var(--bg); color:var(--text); line-height:1.5; }
+    .wrap { max-width:1280px; margin:0 auto; padding:28px 20px 52px; }
+    header { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-start; gap:16px; padding-bottom:22px; border-bottom:1px solid var(--border); }
+    .eyebrow { display:inline-block; font-size:12px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--accent); margin-bottom:8px; }
+    h1 { margin:0; font-size:clamp(1.7rem,3vw,2.4rem); letter-spacing:-0.02em; }
+    .subtitle { margin:8px 0 0; max-width:780px; color:var(--muted); }
+    .actions { display:flex; gap:10px; flex-wrap:wrap; }
+    .btn { display:inline-flex; align-items:center; padding:9px 16px; border-radius:8px; font-size:0.88rem; font-weight:600; text-decoration:none; border:1px solid var(--border); color:var(--text); background:var(--surface); }
+    .btn.primary { background:var(--accent); color:#0b1120; border-color:var(--accent); }
+    .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; margin:24px 0; }
+    .kpi { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:16px 18px; }
+    .kpi-label { font-size:0.75rem; text-transform:uppercase; letter-spacing:0.06em; color:var(--muted); }
+    .kpi-value { font-size:1.55rem; font-weight:700; margin-top:4px; color:#fff; }
+    .kpi-sub { font-size:0.83rem; color:var(--accent); margin-top:2px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:14px; margin:18px 0 24px; }
+    .card { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:16px 18px; }
+    .card h3 { margin:0 0 8px; font-size:1rem; color:#fff; }
+    .card p, .card li { margin:4px 0; font-size:0.88rem; color:var(--muted); }
+    .tabs { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px; }
+    .tab { cursor:pointer; padding:9px 14px; border-radius:8px; border:1px solid var(--border); background:var(--surface); color:var(--muted); font-size:0.88rem; font-weight:600; }
+    .tab.active { background:var(--surface2); color:#fff; border-color:var(--accent); }
+    .viewer { background:#fff; border:1px solid var(--border); border-radius:12px; overflow:hidden; box-shadow:0 18px 40px rgba(0,0,0,0.35); }
+    .vbar { display:flex; justify-content:space-between; align-items:center; padding:10px 14px; background:var(--surface); border-bottom:1px solid var(--border); font-size:0.86rem; color:var(--muted); }
+    .vbar a { color:var(--accent); text-decoration:none; font-weight:600; }
+    iframe { width:100%; height:640px; border:0; display:block; background:#fff; }
+    code { background:#0f172a; padding:2px 6px; border-radius:5px; color:#7dd3fc; font-size:0.82rem; }
+    footer { margin-top:34px; padding-top:16px; border-top:1px solid var(--border); font-size:0.84rem; color:var(--muted); display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px; }
+    footer a { color:var(--accent); text-decoration:none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <span class="eyebrow">Flagship Full-Stack SaaS Monorepo · FastAPI + SQLAlchemy + Streamlit</span>
+        <h1>BehaviorOS Engine</h1>
+        <p class="subtitle">Multi-tenant behavioral intelligence platform uniting psychometric survey sanitization, 2PL IRT calibration, TF-IDF/NMF qualitative friction extraction, Kaplan-Meier survival analysis, LightGBM T-Learner uplift ROI optimization, and FPDF2 boardroom memo generation.</p>
+      </div>
+      <div class="actions">
+        <a class="btn primary" href="https://github.com/TanveerD1/behavior-os-engine" target="_blank" rel="noopener">View Source on GitHub</a>
+        <a class="btn" id="openBtn" href="psychometric_irt_overview.html" target="_blank" rel="noopener">Fullscreen Chart ↗</a>
+      </div>
+    </header>
+
+    <section class="kpis"><div class="kpi"><div class="kpi-label">Survey Hygiene</div><div class="kpi-value">1,245 / 1,500</div><div class="kpi-sub">Alpha 0.717 -&gt; 0.859</div></div>
+<div class="kpi"><div class="kpi-label">EFA &amp; 2PL IRT</div><div class="kpi-value">KMO 0.890</div><div class="kpi-sub">IRT converged (17 iters)</div></div>
+<div class="kpi"><div class="kpi-label">NLP Themes</div><div class="kpi-value">5 themes</div><div class="kpi-sub">1,200 comments coded</div></div>
+<div class="kpi"><div class="kpi-label">Uplift Net Profit</div><div class="kpi-value">$1,154</div><div class="kpi-sub">+$507 vs Treat-All</div></div></section>
+
+    <section class="grid">
+      <div class="card">
+        <h3>REST API Endpoints (X-API-Key Auth)</h3>
+        <p><code>GET /health</code> — Liveness &amp; DB backend</p>
+        <p><code>POST /v1/workspaces</code> — Tenant provisioning</p>
+        <p><code>POST /v1/audits/survey</code> — Psychometrics + IRT + NLP</p>
+        <p><code>POST /v1/simulations/uplift</code> — KM + T-Learner + ROI</p>
+      </div>
+      <div class="card">
+        <h3>Persistence &amp; DevOps Stack</h3>
+        <p>SQLAlchemy 2.x ORM (SQLite local, PostgreSQL-ready via <code>DATABASE_URL</code>) storing <code>Workspaces</code>, <code>AuditRuns</code>, and <code>ScoredCohorts</code>.</p>
+        <p>Dockerfile, <code>docker-compose.yml</code>, GitHub Actions CI, and automated <code>pytest</code> unit + integration suites.</p>
+      </div>
+      <div class="card">
+        <h3>Provenance &amp; Calibration</h3>
+        <p>Bundled showcase metrics use deterministic synthetic data (<code>seed=42</code>) designed to mirror real enterprise workloads.</p>
+        <p>CPU-only Python 3.12 execution — zero CUDA or GPU dependencies required.</p>
+      </div>
+    </section>
+
+    <nav class="tabs">
+      <button class="tab active" data-src="psychometric_irt_overview.html" data-label="Psychometrics & 2PL IRT">Psychometrics &amp; 2PL IRT</button>
+      <button class="tab" data-src="nlp_friction_themes.html" data-label="NLP Friction Intelligence">NLP Friction Intelligence</button>
+      <button class="tab" data-src="causal_uplift_roi.html" data-label="Causal Survival & Uplift ROI">Causal Survival &amp; Uplift ROI</button>
+    </nav>
+
+    <section class="viewer">
+      <div class="vbar">
+        <span id="vTitle">Active Module: <strong>Psychometrics &amp; 2PL IRT</strong></span>
+        <a id="vLink" href="psychometric_irt_overview.html" target="_blank" rel="noopener">Open chart standalone ↗</a>
+      </div>
+      <iframe id="frame" src="psychometric_irt_overview.html" title="BehaviorOS Interactive Dashboard" loading="lazy"></iframe>
+    </section>
+
+    <footer>
+      <span>Built by <strong>TanveerD1</strong> — Quantitative Behavioral Scientist &amp; Psychometric Data Engineer (SFU B.A. Psych · USIU-Africa B.Sc. Data Science)</span>
+      <span><a href="https://github.com/TanveerD1/behavior-os-engine" target="_blank" rel="noopener">github.com/TanveerD1/behavior-os-engine</a></span>
+    </footer>
+  </div>
+  <script>
+    const tabs = document.querySelectorAll('.tab');
+    const frame = document.getElementById('frame');
+    const vTitle = document.getElementById('vTitle');
+    const vLink = document.getElementById('vLink');
+    const openBtn = document.getElementById('openBtn');
+    tabs.forEach(t => t.addEventListener('click', () => {
+      tabs.forEach(b => b.classList.remove('active'));
+      t.classList.add('active');
+      frame.src = t.dataset.src;
+      vLink.href = t.dataset.src;
+      openBtn.href = t.dataset.src;
+      vTitle.innerHTML = 'Active Module: <strong>' + t.dataset.label + '</strong>';
+    }));
+  </script>
+</body>
+</html>

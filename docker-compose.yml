@@ -1,0 +1,35 @@
+services:
+  api:
+    build: .
+    container_name: behavior-os-api
+    command: uvicorn backend.main:app --host 0.0.0.0 --port 8000
+    environment:
+      DATABASE_URL: sqlite:////app/storage/behavior_os.db
+      DEFAULT_API_KEY: ${DEFAULT_API_KEY:-bos-demo-key-2026}
+      CORS_ORIGINS: "*"
+      LOG_LEVEL: INFO
+    ports:
+      - "8000:8000"
+    volumes:
+      - behavior_os_data:/app/storage
+      - ./outputs:/app/outputs
+    restart: unless-stopped
+
+  frontend:
+    build: .
+    container_name: behavior-os-frontend
+    command: streamlit run frontend/app.py --server.port 8501 --server.address 0.0.0.0 --browser.gatherUsageStats false
+    environment:
+      DATABASE_URL: sqlite:////app/storage/behavior_os.db
+      DEFAULT_API_KEY: ${DEFAULT_API_KEY:-bos-demo-key-2026}
+    ports:
+      - "8501:8501"
+    volumes:
+      - behavior_os_data:/app/storage
+      - ./outputs:/app/outputs
+    depends_on:
+      - api
+    restart: unless-stopped
+
+volumes:
+  behavior_os_data:

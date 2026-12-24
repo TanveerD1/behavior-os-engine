@@ -1,0 +1,186 @@
+{
+  "psychometrics": {
+    "raw_respondents": 1500,
+    "retained_respondents": 1245,
+    "removed_respondents": 255,
+    "removal_rate_pct": 17.0,
+    "flag_breakdown": {
+      "straight_liner": 150,
+      "speeder": 105
+    },
+    "mean_raw_alpha": 0.7167,
+    "mean_clean_alpha": 0.859,
+    "alpha_lift": 0.1423,
+    "construct_reliability": [
+      {
+        "construct": "Trust",
+        "n_items": 4,
+        "raw_alpha": 0.7162,
+        "clean_alpha": 0.8567,
+        "alpha_lift": 0.1405,
+        "passes_0_70": true
+      },
+      {
+        "construct": "Usability",
+        "n_items": 4,
+        "raw_alpha": 0.7323,
+        "clean_alpha": 0.8664,
+        "alpha_lift": 0.1341,
+        "passes_0_70": true
+      },
+      {
+        "construct": "Value",
+        "n_items": 4,
+        "raw_alpha": 0.7035,
+        "clean_alpha": 0.8546,
+        "alpha_lift": 0.1511,
+        "passes_0_70": true
+      },
+      {
+        "construct": "Adoption",
+        "n_items": 4,
+        "raw_alpha": 0.7148,
+        "clean_alpha": 0.8583,
+        "alpha_lift": 0.1435,
+        "passes_0_70": true
+      }
+    ],
+    "efa": {
+      "kmo": 0.8901,
+      "bartlett_chi2": 9481.23,
+      "bartlett_p": 0.0,
+      "n_factors": 4,
+      "cross_loading_items": [],
+      "top_eigenvalues": [
+        5.67,
+        2.039,
+        1.888,
+        1.67,
+        0.476,
+        0.457,
+        0.44,
+        0.431
+      ]
+    },
+    "irt_2pl": {
+      "converged": true,
+      "iterations": 17,
+      "marginal_log_likelihood": -11111.61,
+      "mean_eap_se": 0.4621,
+      "mean_discrimination": 1.2395,
+      "difficulty_range": [
+        0.543,
+        1.224
+      ]
+    }
+  },
+  "nlp_friction": {
+    "total_texts": 1200,
+    "n_topics": 5,
+    "svd_variance_explained_pct": 38.13,
+    "overall_mean_sentiment": -0.451,
+    "top_theme": "Support Delay",
+    "themes": [
+      {
+        "theme": "Support Delay",
+        "count": 488,
+        "share_pct": 40.67,
+        "mean_sentiment": -0.46,
+        "top_keywords": "ticket, support, support ticket, ticket reply, waiting days"
+      },
+      {
+        "theme": "Onboarding Confusion",
+        "count": 249,
+        "share_pct": 20.75,
+        "mean_sentiment": -1.0,
+        "top_keywords": "unclear, steps, onboarding, felt, steps seeing"
+      },
+      {
+        "theme": "Hidden Fee Anxiety (2)",
+        "count": 184,
+        "share_pct": 15.33,
+        "mean_sentiment": -0.703,
+        "top_keywords": "pricing, hidden, pricing hidden, renewal, opaque pricing"
+      },
+      {
+        "theme": "Core Product Value",
+        "count": 170,
+        "share_pct": 14.17,
+        "mean_sentiment": 1.0,
+        "top_keywords": "summary, summary saved, quick leadership, saved huge, quick"
+      },
+      {
+        "theme": "Hidden Fee Anxiety",
+        "count": 109,
+        "share_pct": 9.08,
+        "mean_sentiment": -1.0,
+        "top_keywords": "unexpected, unexpected cost, saw, fee, expensive"
+      }
+    ]
+  },
+  "causal_uplift": {
+    "total_users": 4000,
+    "holdout_users": 1200,
+    "baseline_retention_pct": 49.48,
+    "treatment_rate_pct": 49.43,
+    "unit_cost_usd": 1.5,
+    "retention_value_usd": 25.0,
+    "breakeven_lift": 0.06,
+    "qini_coefficient": 9.661,
+    "auuc": 0.0282,
+    "optimal_targeting_pct": 70,
+    "optimal_net_profit_usd": 1154.03,
+    "optimal_roi_pct": 91.59,
+    "treat_all_net_profit_usd": 646.83,
+    "profit_gain_vs_treat_all_usd": 507.2,
+    "survival_summary": {
+      "High Friction": {
+        "day_90_survival": 0.2698,
+        "day_180_survival": 0.2363
+      },
+      "Low Friction": {
+        "day_90_survival": 0.8625,
+        "day_180_survival": 0.7914
+      },
+      "Moderate Friction": {
+        "day_90_survival": 0.6482,
+        "day_180_survival": 0.5872
+      },
+      "logrank_p_value": 2.13278844910428e-112
+    },
+    "cohorts": [
+      {
+        "segment_name": "Persuadables",
+        "user_count": 582,
+        "share_pct": 48.5,
+        "mean_uplift": 0.2405,
+        "expected_incremental_saves": 139.98,
+        "recommended_action": "Target with retention nudge (positive net ROI)"
+      },
+      {
+        "segment_name": "Sure Things",
+        "user_count": 95,
+        "share_pct": 7.92,
+        "mean_uplift": 0.0161,
+        "expected_incremental_saves": 1.53,
+        "recommended_action": "Suppress nudge; preserve margin"
+      },
+      {
+        "segment_name": "Lost Causes",
+        "user_count": 126,
+        "share_pct": 10.5,
+        "mean_uplift": 0.0223,
+        "expected_incremental_saves": 2.81,
+        "recommended_action": "Suppress nudge; route to low-cost win-back later"
+      },
+      {
+        "segment_name": "Sleeping Dogs",
+        "user_count": 397,
+        "share_pct": 33.08,
+        "mean_uplift": -0.1272,
+        "expected_incremental_saves": -50.5,
+        "recommended_action": "Exclude strictly; nudges reduce retention"
+      }
+    ]
+  }
+}
