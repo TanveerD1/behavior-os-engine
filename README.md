@@ -1,6 +1,8 @@
 # BehaviorOS Engine
 
-> **Live Interactive Showcase:** [https://tanveerd1.github.io/behavior-os-engine/](https://tanveerd1.github.io/behavior-os-engine/) · **Repository:** [github.com/TanveerD1/behavior-os-engine](https://github.com/TanveerD1/behavior-os-engine)
+[![Launch Live Interactive Dashboard](https://img.shields.io/badge/Live_Dashboard-Launch_Interactive-0284C7?style=for-the-badge)](https://tanveerd1.github.io/behavior-os-engine/)
+
+**Portfolio Hub:** [tanveerd1.github.io](https://tanveerd1.github.io/) · **Flagship SaaS:** [BehaviorOS](https://github.com/TanveerD1/behavior-os-engine) · **Source:** [github.com/TanveerD1/behavior-os-engine](https://github.com/TanveerD1/behavior-os-engine)
 
 A full-stack, multi-tenant **Behavioral Intelligence SaaS monorepo** unifying psychometric survey auditing, 2PL Item Response Theory (IRT), qualitative NLP friction extraction, Kaplan-Meier survival modeling, LightGBM T-Learner uplift optimization, and automated boardroom PDF reporting—backed by FastAPI, SQLAlchemy (SQLite / PostgreSQL-ready), Streamlit, Docker, and GitHub Actions CI.
 
