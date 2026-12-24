@@ -32,6 +32,14 @@
     .vbar { display:flex; justify-content:space-between; align-items:center; padding:10px 14px; background:var(--surface); border-bottom:1px solid var(--border); font-size:0.86rem; color:var(--muted); }
     .vbar a { color:var(--accent); text-decoration:none; font-weight:600; }
     iframe { width:100%; height:640px; border:0; display:block; background:#fff; }
+    .guide-box { margin-top:16px; background:var(--surface); border:1px solid var(--border); border-left:4px solid var(--accent); border-radius:12px; padding:18px 20px; box-shadow:0 10px 28px rgba(0,0,0,0.28); }
+    .guide-head { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:12px; }
+    .guide-title { margin:0; font-size:1rem; font-weight:700; color:#fff; letter-spacing:-0.01em; }
+    .guide-badge { font-size:0.75rem; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:#0b1120; background:var(--accent); padding:3px 9px; border-radius:999px; }
+    .guide-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:12px; }
+    .guide-item { background:var(--surface2); border:1px solid var(--border); border-radius:9px; padding:12px 14px; }
+    .guide-label { font-size:0.74rem; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:var(--accent); margin-bottom:5px; }
+    .guide-text { margin:0; font-size:0.88rem; color:#e2e8f0; line-height:1.5; }
     code { background:#0f172a; padding:2px 6px; border-radius:5px; color:#7dd3fc; font-size:0.82rem; }
     footer { margin-top:34px; padding-top:16px; border-top:1px solid var(--border); font-size:0.84rem; color:var(--muted); display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px; }
     footer a { color:var(--accent); text-decoration:none; }
@@ -90,24 +98,79 @@
       <iframe id="frame" src="psychometric_irt_overview.html" title="BehaviorOS Interactive Dashboard" loading="lazy"></iframe>
     </section>
 
+    <section class="guide-box" id="chartGuide" aria-live="polite">
+      <div class="guide-head">
+        <h2 class="guide-title">What This Chart Shows &amp; What To Do</h2>
+        <span class="guide-badge" id="guideBadge">Psychometrics &amp; 2PL IRT</span>
+      </div>
+      <div class="guide-grid">
+        <div class="guide-item">
+          <div class="guide-label">What It Measures</div>
+          <p class="guide-text" id="guideMeasures">Compares survey reliability (Cronbach's alpha) before vs. after removing speeders and straight-liners, and maps each question's difficulty (b) and ability to distinguish happy vs. unhappy users (a).</p>
+        </div>
+        <div class="guide-item">
+          <div class="guide-label">Good vs. Bad Signal</div>
+          <p class="guide-text" id="guideSignal">Good: sanitized blue bars cleanly above the 0.70 benchmark (0.855–0.866 here) and bright yellow/green dots high on the right chart (AD_1, AD_3). Bad: bars below 0.70 or dark purple dots near the bottom.</p>
+        </div>
+        <div class="guide-item">
+          <div class="guide-label">Decision Rule</div>
+          <p class="guide-text" id="guideRule">Only report KPI scores after sanitized alpha clears 0.80. When shortening surveys, cut low-discrimination purple items (e.g., VL_3, VL_4_R) first and keep high-information yellow/green questions.</p>
+        </div>
+      </div>
+    </section>
+
     <footer>
       <span>Built by <strong>TanveerD1</strong> — Quantitative Behavioral Scientist &amp; Psychometric Data Engineer (SFU B.A. Psych · USIU-Africa B.Sc. Data Science)</span>
       <span><a href="https://github.com/TanveerD1/behavior-os-engine" target="_blank" rel="noopener">github.com/TanveerD1/behavior-os-engine</a></span>
     </footer>
   </div>
   <script>
+    const chartGuides = {
+      'psychometric_irt_overview.html': {
+        badge: 'Psychometrics & 2PL IRT',
+        measures: 'Compares survey reliability (Cronbach\'s alpha) before vs. after removing speeders and straight-liners, and maps each question\'s difficulty (b) and ability to distinguish happy vs. unhappy users (a).',
+        signal: 'Good: sanitized blue bars cleanly above the 0.70 benchmark (0.855–0.866 here) and bright yellow/green dots high on the right chart (AD_1, AD_3). Bad: bars below 0.70 or dark purple dots near the bottom.',
+        rule: 'Only report KPI scores after sanitized alpha clears 0.80. When shortening surveys, cut low-discrimination purple items (e.g., VL_3, VL_4_R) first and keep high-information yellow/green questions.'
+      },
+      'nlp_friction_themes.html': {
+        badge: 'NLP Friction Intelligence',
+        measures: 'Groups 1,200 open-ended customer comments into recurring topics by share of feedback (%) and scores each topic\'s mood from -1.0 (very negative) to +1.0 (very positive).',
+        signal: 'Good: high-volume green bars pointing right of 0.00 (Core Product Value: 14.2%, +1.00). Bad: large purple volume bars paired with red bars pointing left (Support Delay 40.7%, Onboarding Confusion -1.00, Hidden Fee Anxiety 24.4% combined).',
+        rule: 'Fix the top-volume, most-negative themes first: speed up support ticket replies, simplify unclear onboarding steps, and eliminate unexpected renewal/pricing fees. Reuse Core Product Value quotes in marketing.'
+      },
+      'causal_uplift_roi.html': {
+        badge: 'Causal Survival & Uplift ROI',
+        measures: 'Left: % of accounts still active over 180 days by early cognitive friction level. Right: net profit (USD) when targeting the top 5%–100% most-persuadable users vs. messaging everyone.',
+        signal: 'Good: flat green survival curve (79.1% Day 180) and a clear ROI peak above the dashed red Treat-All line ($1,154 at Top 70%). Bad: steep red high-friction drop (23.6% Day 180) and profit falling past 70% due to Sleeping Dogs.',
+        rule: 'Intervene inside the first 30 days for high-friction signups. Stop retention campaign targeting at the curve peak (Top 70%) to gain +$507 more net profit than messaging everyone.'
+      }
+    };
     const tabs = document.querySelectorAll('.tab');
     const frame = document.getElementById('frame');
     const vTitle = document.getElementById('vTitle');
     const vLink = document.getElementById('vLink');
     const openBtn = document.getElementById('openBtn');
+    const guideBadge = document.getElementById('guideBadge');
+    const guideMeasures = document.getElementById('guideMeasures');
+    const guideSignal = document.getElementById('guideSignal');
+    const guideRule = document.getElementById('guideRule');
+    function updateGuide(src) {
+      const g = chartGuides[src];
+      if (!g) return;
+      guideBadge.textContent = g.badge;
+      guideMeasures.textContent = g.measures;
+      guideSignal.textContent = g.signal;
+      guideRule.textContent = g.rule;
+    }
     tabs.forEach(t => t.addEventListener('click', () => {
       tabs.forEach(b => b.classList.remove('active'));
       t.classList.add('active');
-      frame.src = t.dataset.src;
-      vLink.href = t.dataset.src;
-      openBtn.href = t.dataset.src;
+      const src = t.dataset.src;
+      frame.src = src;
+      vLink.href = src;
+      openBtn.href = src;
       vTitle.innerHTML = 'Active Module: <strong>' + t.dataset.label + '</strong>';
+      updateGuide(src);
     }));
   </script>
 </body>
