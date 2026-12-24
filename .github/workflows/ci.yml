@@ -30,7 +30,8 @@ jobs:
       - name: Run automated pytest suite
         env:
           DATABASE_URL: sqlite:////tmp/ci_behavior_os.db
-        run: pytest -v --tb=short
+          PYTHONPATH: .
+        run: python -m pytest -v --tb=short
 
       - name: Verify headless Streamlit import & compile
         run: |
