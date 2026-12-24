@@ -710,12 +710,12 @@ def _render_glossary() -> None:
         ("TF-IDF & NMF (Topic Modeling)", "CPU-only text mining that weighs distinctive words (TF-IDF) and groups customer comments into clean recurring complaint themes (NMF) without calling external AI APIs."),
         ("Sentiment Polarity", "A -1.0 (very negative) to +1.0 (very positive) mood score inferred from positive vs. friction words in each comment."),
         ("Kaplan-Meier Survival Curve", "Shows the percentage of customers staying active over time for each friction cohort. Higher, flatter lines mean healthier retention."),
-        ("T-Learner Uplift", "Trains two separate models — one on users who received an offer and one on users who did not — then subtracts them to estimate the true causal lift of reaching out."),
+        ("T-Learner Uplift", "Trains two separate models (one on users who received an offer and one on users who did not), then subtracts them to estimate the causal lift of reaching out."),
         ("Qini Coefficient", "Measures how much better uplift targeting is than picking users randomly. Positive and higher is better; 0 or negative means the model is no better than guessing."),
         ("Persuadables", "Users who are likely to stay ONLY if you send them an offer or support nudge. Spend your retention budget here first."),
         ("Sure Things", "Loyal users who will stay even without any offer. Sending discounts here wastes margin."),
         ("Lost Causes", "Users who will leave even if you intervene. Avoid spending expensive offers on this group."),
-        ("Sleeping Dogs", "Users who actually react badly to outreach (negative uplift — e.g., reminding them to cancel). Do NOT message this group."),
+        ("Sleeping Dogs", "Users who react badly to outreach (negative uplift, for example reminding them to cancel). Do not message this group."),
         ("Treat-All Baseline", "Profit you would earn (or lose) if you blindly sent the offer to 100% of customers instead of targeting Persuadables."),
     ]
     cards = "".join(
@@ -772,7 +772,7 @@ def main() -> None:
         st.divider()
         st.caption(
             "Programmatic API access uses server-configured `X-API-Key` credentials managed via "
-            "environment variables or `st.secrets` — never stored in client code."
+            "environment variables or `st.secrets`, never stored in client code."
         )
 
     header_html = (
@@ -806,7 +806,7 @@ def main() -> None:
         st.markdown(f'<div class="source-note">ACTIVE DATA: {html.escape(src_p)}</div>', unsafe_allow_html=True)
 
         uploaded_p = st.file_uploader(
-            "Upload Survey CSV or Excel (optional — demo is already loaded)",
+            "Upload Survey CSV or Excel (optional; demo is already loaded)",
             type=["csv", "xlsx", "xls"],
             key="psych_upload",
             help=f"Required: {SURVEY_EXPECTED}",
@@ -924,7 +924,7 @@ def main() -> None:
                     _render_chart_callout(
                         "What This 2PL IRT Map Shows & What To Do",
                         "Plots how strongly each question separates satisfied vs. unhappy people (height) against how hard it is to earn a high rating (left = easy, right = hard).",
-                        "Keep questions sitting above the amber line (Discrimination > 1.0). Consider rewriting items stuck near the bottom — they do not tell you much about respondent differences.",
+                        "Keep questions sitting above the amber line (Discrimination > 1.0). Consider rewriting items stuck near the bottom, since they reveal little about respondent differences.",
                     )
 
             irt_df = st.session_state.get("psych_irt")
@@ -938,7 +938,7 @@ def main() -> None:
         st.markdown(f'<div class="source-note">ACTIVE DATA: {html.escape(src_n)}</div>', unsafe_allow_html=True)
 
         uploaded_n = st.file_uploader(
-            "Upload Feedback CSV or Excel (optional — demo is already loaded)",
+            "Upload Feedback CSV or Excel (optional; demo is already loaded)",
             type=["csv", "xlsx", "xls"],
             key="nlp_upload",
             help=f"Required: {NLP_EXPECTED}",
@@ -1004,7 +1004,7 @@ def main() -> None:
                     str(ns["top_theme"])[:18],
                     "largest share",
                     "warn",
-                    "Most frequently mentioned topic — fix this first to impact the most users.",
+                    "Most frequently mentioned topic; fix this first to impact the most users.",
                 ),
                 (
                     "Mean Sentiment",
@@ -1037,7 +1037,7 @@ def main() -> None:
             _render_chart_callout(
                 "What This Chart Shows & What To Do",
                 "Bar length shows how often customers mention each topic. Color shows mood: red bars are painful complaints, while green bars are praised strengths.",
-                "Prioritize the longest red bar first — it combines the highest customer volume with the sharpest frustration.",
+                "Prioritize the longest red bar first: it combines the highest customer volume with the sharpest frustration.",
             )
             st.dataframe(tt, width="stretch", hide_index=True)
 
@@ -1048,7 +1048,7 @@ def main() -> None:
         st.markdown(f'<div class="source-note">ACTIVE DATA: {html.escape(src_u)}</div>', unsafe_allow_html=True)
 
         uploaded_u = st.file_uploader(
-            "Upload Experiment Cohort CSV or Excel (optional — demo is already loaded)",
+            "Upload Experiment Cohort CSV or Excel (optional; demo is already loaded)",
             type=["csv", "xlsx", "xls"],
             key="uplift_upload",
             help=f"Required: {UPLIFT_EXPECTED}",
@@ -1064,7 +1064,7 @@ def main() -> None:
             step=0.25,
             help="Average dollar cost to send a discount, credit, SMS nudge, or success outreach to one user.",
         )
-        col_a.caption("Raise this if your offer is expensive — the optimizer narrows targeting to the most persuadable users.")
+        col_a.caption("Raise this if your offer is expensive; the optimizer narrows targeting to the most persuadable users.")
 
         retain_val = col_b.number_input(
             "Retention Value (USD per saved user)",
@@ -1074,7 +1074,7 @@ def main() -> None:
             step=1.0,
             help="Expected gross margin or revenue earned when one at-risk customer stays instead of cancelling.",
         )
-        col_b.caption("Raise this for higher-LTV tiers — allows you to profitably target a wider slice of accounts.")
+        col_b.caption("Raise this for higher-LTV tiers to profitably target a wider slice of accounts.")
 
         if st.button(
             "Run & Save Uplift ROI Simulation",
@@ -1167,7 +1167,7 @@ def main() -> None:
                 _render_chart_callout(
                     "What This Profit Curve Shows & What To Do",
                     "Shows net dollar profit as you expand outreach from the highest-uplift users (left) to everyone (right). The dashed red line shows profit if you message all 100%.",
-                    "Stop your campaign right at the highest peak of the blue curve — messaging anyone further right costs more than it saves.",
+                    "Stop your campaign right at the highest peak of the blue curve; messaging anyone further right costs more than it saves.",
                 )
 
             with u_right:
@@ -1215,7 +1215,7 @@ def main() -> None:
                 _render_chart_callout(
                     "What This Survival Curve Shows & What To Do",
                     "Tracks how long customers stay active depending on their onboarding friction group. Lower curves lose accounts faster.",
-                    "Direct customer success check-ins and simplified onboarding flows to the lowest curve — that is where preventable churn concentrates.",
+                    "Direct customer success check-ins and simplified onboarding flows to the lowest curve, where preventable churn concentrates.",
                 )
 
             st.markdown("#### Customer Targeting Quadrants (Who to Message vs. Skip)")
