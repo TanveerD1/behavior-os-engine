@@ -135,20 +135,24 @@ def init_db(target_engine: Engine | None = None) -> None:
 
 
 def seed_default_workspace(session: Session) -> Workspace:
-    """Ensure the default demo workspace exists for local quickstart."""
+    """Ensure the default demo workspace exists without hardcoding any API key.
+
+    If ``DEFAULT_API_KEY`` is explicitly supplied via environment variables or ``.env``,
+    its SHA-256 hash is stored; otherwise a cryptographically random key is generated.
+    """
     settings = get_settings()
-    key_hash = hash_api_key(settings.default_api_key)
     existing = session.execute(
-        select(Workspace).where(Workspace.api_key_hash == key_hash)
+        select(Workspace).where(Workspace.slug == "acme-enterprise-demo")
     ).scalar_one_or_none()
     if existing is not None:
         return existing
 
+    raw_key = settings.default_api_key.strip() or generate_api_key()
     ws = Workspace(
         name=settings.default_workspace_name,
         slug="acme-enterprise-demo",
-        api_key_hash=key_hash,
-        api_key_prefix=f"{settings.default_api_key[:8]}...",
+        api_key_hash=hash_api_key(raw_key),
+        api_key_prefix=f"{raw_key[:8]}...",
         plan_tier="enterprise_pilot",
         monthly_run_quota=settings.default_monthly_quota,
         runs_used=0,

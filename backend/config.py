@@ -26,7 +26,7 @@ class Settings(BaseSettings):
 
     database_url: str = f"sqlite:///{(REPO_ROOT / 'behavior_os.db').as_posix()}"
     default_workspace_name: str = "Acme Enterprise Demo"
-    default_api_key: str = "bos-demo-key-2026"
+    default_api_key: str = ""
     default_monthly_quota: int = 500
 
     cors_origins: str = "*"

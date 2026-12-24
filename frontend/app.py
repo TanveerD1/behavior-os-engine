@@ -83,7 +83,7 @@ def main() -> None:
     with st.sidebar:
         st.header("Workspace & API Controls")
         st.text_input("Workspace Name", value=ws_name, disabled=True)
-        st.caption(f"Demo API Key Header: `X-API-Key: {get_settings().default_api_key}`")
+        st.caption("API auth uses `X-API-Key` provisioned via `POST /v1/workspaces` or set via `DEFAULT_API_KEY` in `.env` / `st.secrets`.")
         st.metric("Monthly Quota Used", f"{runs_used} / {quota}")
         st.divider()
         st.caption("Synthetic demo datasets (`seed=42`) are bundled inside `data/` for 1-click verification.")

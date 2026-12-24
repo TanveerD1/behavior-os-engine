@@ -22,7 +22,7 @@ flowchart LR
 
 ## Core REST API Endpoints
 
-All `/v1/*` routes (except workspace provisioning) require `X-API-Key: <key>` (`bos-demo-key-2026` is seeded locally).
+All `/v1/*` routes (except workspace provisioning) require `X-API-Key: <key>`. Provision a key via `POST /v1/workspaces` or supply an optional `DEFAULT_API_KEY` in your local `.env` (auto-generates a random key when unset).
 
 | Method | Endpoint | Purpose |
 | --- | --- | --- |

@@ -1,4 +1,4 @@
-# Python environments & bytecode
+﻿# Python environments & bytecode
 .venv/
 venv/
 __pycache__/
@@ -31,3 +31,7 @@ Thumbs.db
 # - docs/
 # - outputs/*.png, outputs/*.html, outputs/*.json, outputs/*.pdf
 # - data/*.csv
+
+# Secrets & local credentials
+.streamlit/secrets.toml
+**/.streamlit/secrets.toml
